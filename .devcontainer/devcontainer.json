@@ -1,0 +1,33 @@
+{
+  "name": "GitHub Copilot Workshop",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "hostRequirements": {
+    "cpus": 8,
+    "memory": "32gb",
+    "storage": "64gb"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "GitHub.copilot",
+        "GitHub.copilot-chat",
+        "GitHub.vscode-github-actions"
+      ],
+      "settings": {
+        "github.copilot.chat.mcp.discovery.enabled": true
+      }
+    }
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/github/copilot-host/copilotd:0": {}
+  },
+  "forwardPorts": [4321, 4322],
+  "portsAttributes": {
+    "4321": { "label": "Astro dev",     "onAutoForward": "openPreview" },
+    "4322": { "label": "Astro preview", "onAutoForward": "silent" }
+  },
+  "postCreateCommand": "if [ ! -e \"$HOME/.copilot/extensions/harness-map\" ] && [ ! -L \"$HOME/.copilot/extensions/harness-map\" ]; then (mkdir -p \"$HOME/.copilot/extensions\" && git clone https://github.com/theomonfort/harness-map.git \"$HOME/.copilot/extensions/harness-map\") || true; fi; gh extension install github/gh-copilot || true && npm install -g @github/copilot pnpm || true && curl -sL https://raw.githubusercontent.com/github/gh-aw/main/install-gh-aw.sh | bash || true && npm install -g @playwright/test@1.58.2 && playwright install --with-deps chromium"
+}
