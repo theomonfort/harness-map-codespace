@@ -23,6 +23,12 @@
 
 > `.github/` 配下の Copilot instruction files は、ワークショップ手順の中で作成します。
 
+## Playbook サイトの起動
+
+Node.js 22.19 以上で `npm ci`、`npm run dev` を実行し、[http://localhost:4321/playbook](http://localhost:4321/playbook) を開きます。SDLC ナビゲーションで工程に移動し、カードから日本語記事の全文を開けます。
+
+カードは日本語 Markdown の `category` ごとにまとめ、`order` 順で表示します。型とフロントマターの検証は `npm run check`、静的サイトの生成は `npm run build` で実行できます。
+
 ## Playbook 教材の同期 / Playbook content source
 
 日本語・英語各39記事は [theomonfort/theomonfort の固定版](https://github.com/theomonfort/theomonfort/tree/817360dde8a93a4cea4d6b60db578b6ea899c345) (`817360dde8a93a4cea4d6b60db578b6ea899c345`) から同期しています。本文の出典は保持し、配置パス・レトロ配色・デモ手順の折りたたみ・標準動画プレーヤーだけをワークショップ用に調整しています。参照画像・動画・ダウンロード資料のみを追加し、サイト全体の `public/` 同期は行っていません。

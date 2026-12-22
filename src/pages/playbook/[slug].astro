@@ -1,0 +1,38 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import PlaybookLayout from '../../layouts/PlaybookLayout.astro';
+import '../../styles/playbook-article.css';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('playbook');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'playbook'>;
+}
+
+const { entry } = Astro.props;
+const { title, summary, category, color } = entry.data;
+const { Content } = await render(entry);
+---
+
+<PlaybookLayout title={`${title} | GitHub Copilot Playbook`} description={summary}>
+  <main class="mx-auto max-w-5xl px-5 py-10 md:px-10 md:py-16" data-accent={color}>
+    <a href={`/playbook#${category}`} class="pixel-button">
+      <span aria-hidden="true" class="mr-2">←</span>Playbook に戻る
+    </a>
+    <article class="mt-8 min-w-0 rounded-[3px] border border-(--panel-border) border-t-2 border-t-(--accent) bg-deep-purple/90 p-5 md:p-10">
+      <header class="mb-8 border-b border-(--panel-border) pb-6">
+        <h1 class="font-display text-3xl font-bold text-phosphor [overflow-wrap:anywhere] md:text-5xl">{title}</h1>
+        <p class="mt-4 leading-relaxed">{summary}</p>
+      </header>
+      <div class="playbook-article">
+        <Content />
+      </div>
+    </article>
+  </main>
+</PlaybookLayout>

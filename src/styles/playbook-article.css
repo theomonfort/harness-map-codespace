@@ -1,0 +1,87 @@
+.playbook-article {
+  /* 教材内の図表は既存の変数名を参照する。 */
+  --c-coral-alert: var(--color-coral-alert);
+  --c-crt-amber: var(--color-crt-amber);
+  --c-deep-purple: var(--color-deep-purple);
+  --c-fg-body: var(--color-phosphor-body);
+  --c-gb-green: var(--color-gb-green);
+  --c-ink-on-bright: var(--color-shadow-ink);
+  --c-link: var(--color-neon-cyan);
+  --c-midnight: var(--color-midnight);
+  --c-neon-cyan: var(--color-neon-cyan);
+  --c-neon-magenta: var(--color-neon-magenta);
+  --c-phosphor: var(--color-phosphor);
+  --c-shadow-ink: var(--color-shadow-ink);
+  --font-prose: var(--font-body);
+  --rgb-crt-amber: 252, 211, 77;
+  --rgb-deep-purple: 11, 20, 32;
+  --rgb-gb-green: 134, 239, 172;
+  --rgb-neon-cyan: 94, 234, 212;
+  --rgb-neon-magenta: 147, 168, 255;
+  --rgb-phosphor: 236, 247, 251;
+  --rgb-shadow-ink: 4, 8, 14;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.playbook-article > * + * { margin-block-start: 1rem; }
+
+.playbook-article :is(h2, h3, h4, h5, h6) {
+  color: var(--color-phosphor);
+  font-weight: 700;
+}
+
+.playbook-article > h2 {
+  margin-block-start: 2rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+
+.playbook-article > h3 { font-size: 1.2rem; }
+
+.playbook-article a {
+  color: var(--c-link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.playbook-article ul:not([class]) {
+  list-style: disc outside;
+  padding-inline-start: 1.5rem;
+}
+
+.playbook-article ol:not([class]) {
+  list-style: decimal outside;
+  padding-inline-start: 1.5rem;
+}
+
+.playbook-article blockquote {
+  border-inline-start: 2px solid var(--accent);
+  padding: 0.5rem 1rem;
+}
+
+.playbook-article > pre {
+  overflow: auto;
+  padding: 1rem;
+  overflow-wrap: normal;
+  font-size: 0.875rem;
+}
+
+.playbook-article :not(pre) > code {
+  background: var(--color-shadow-ink);
+  padding: 0.1em 0.25em;
+}
+
+.playbook-article > table:not([class]) {
+  display: block;
+  overflow-x: auto;
+}
+
+.playbook-article > table:not([class]) :is(th, td) {
+  border: 1px solid var(--panel-border);
+  padding: 0.4rem 0.75rem;
+  text-align: start;
+}
+
+.playbook-article summary { cursor: pointer; }
+.playbook-article :is(img, video) { max-width: 100%; height: auto; }

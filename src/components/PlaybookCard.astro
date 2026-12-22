@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'playbook'>;
+}
+
+const { entry } = Astro.props;
+const { icon, title, summary, color } = entry.data;
+---
+
+<a href={`/playbook/${entry.id}/`} data-accent={color} class="card grid h-full grid-cols-[2.5rem_1fr] items-start gap-4 p-5">
+  <span class="grid size-10 place-items-center text-2xl" aria-hidden="true">
+    {icon.startsWith('/') ? <img src={icon} width="36" height="36" alt="" loading="lazy" class="size-9 object-contain" /> : icon}
+  </span>
+  <div class="min-w-0">
+    <h3 class="font-body text-lg font-bold text-phosphor">{title}</h3>
+    <p class="mt-2 text-sm leading-relaxed">{summary}</p>
+  </div>
+</a>
+
+<style>
+  .card {
+    border: 1px solid var(--panel-border);
+    border-top: 2px solid var(--accent);
+    border-radius: 3px;
+    background: rgb(11 20 32 / 86%);
+  }
+
+  .card:hover,
+  .card:focus-visible {
+    border-color: var(--accent);
+    box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+</style>
