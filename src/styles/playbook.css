@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme static {
+  --color-shadow-ink: #04080e;
+  --color-midnight: #060b12;
+  --color-deep-purple: #0b1420;
+  --color-neon-cyan: #5eead4;
+  --color-gb-green: #86efac;
+  --color-neon-magenta: #93a8ff;
+  --color-crt-amber: #fcd34d;
+  --color-coral-alert: #fb7185;
+  --color-phosphor: #ecf7fb;
+  --color-phosphor-body: #bad0de;
+  --color-phosphor-muted: #728fa3;
+  --font-display: "Orbitron", "IBM Plex Sans JP", sans-serif;
+  --font-body: "IBM Plex Sans JP", "Noto Sans JP", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --panel-border: rgb(94 234 212 / 16%);
+}
+
+body {
+  background-color: var(--color-midnight);
+  background-image:
+    linear-gradient(var(--panel-border), transparent 1px),
+    linear-gradient(90deg, var(--panel-border), transparent 1px);
+  background-size: 28px 28px;
+}
+
+[data-accent="cyan"] { --accent: var(--color-neon-cyan); }
+[data-accent="magenta"] { --accent: var(--color-neon-magenta); }
+[data-accent="amber"] { --accent: var(--color-crt-amber); }
+[data-accent="green"] { --accent: var(--color-gb-green); }
+
+.pixel-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--accent) 45%, transparent);
+  background: var(--color-shadow-ink);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.pixel-button:hover,
+.pixel-button:focus-visible {
+  background: var(--accent);
+  color: var(--color-shadow-ink);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-phosphor);
+  outline-offset: 4px;
+}
